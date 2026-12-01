@@ -62,7 +62,10 @@ pub fn run(day: String) -> Nil {
 /// Solves day `day` against dayXX/`file` and prints both parts.
 pub fn run_file(day: String, file: String) -> Nil {
   let path = "day" <> day <> "/" <> file
-  io.println("Day " <> day)
+  case file {
+    "input_example.txt" -> io.println("Day " <> day <> " example data")
+    _ -> io.println("Day " <> day)
+  }
   case simplifile.read(path) {
     Error(_) -> io.println("missing input: " <> path)
     Ok(input) ->

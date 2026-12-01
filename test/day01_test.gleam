@@ -11,9 +11,9 @@ pub fn part1_test() {
 }
 
 pub fn part2_test() {
-  assert day01.part2(example()) == 0
+  assert day01.part2(example()) == 193_050
 }
 
 pub fn parse_handles_crlf_test() {
-  assert day01.parse("a\r\nb\r\n") == ["a", "b"]
+  assert day01.parse("1\r\n2\r\n") == [1, 2]
 }
