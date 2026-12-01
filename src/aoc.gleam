@@ -1,0 +1,80 @@
+//// Runner, used from the repo root:
+//// `gleam run` solves today's puzzle, `gleam run -- 7` solves day 7.
+//// Each reads its input from dayXX/input.txt and prints both parts.
+//// Add `example` (`gleam run -- example`, `gleam run -- 7 example`) to use
+//// dayXX/input_example.txt instead.
+//// `gleam test` also checks the day's examples first (see test/aoc_test.gleam).
+
+import argv
+import day01
+import gleam/int
+import gleam/io
+import gleam/list
+import gleam/string
+import gleam/time/calendar
+import gleam/time/duration
+import gleam/time/timestamp
+import simplifile
+
+pub fn main() -> Nil {
+  let #(arguments, file) = case list.reverse(argv.load().arguments) {
+    ["example", ..rest] -> #(list.reverse(rest), "input_example.txt")
+    _ -> #(argv.load().arguments, "input.txt")
+  }
+  case pick_day(arguments) {
+    Ok(day) -> run_file(day, file)
+    Error(message) -> io.println(message)
+  }
+}
+
+/// The day to work on as two digits ("07"): the one given, or else today's.
+pub fn pick_day(arguments: List(String)) -> Result(String, String) {
+  case arguments {
+    [] -> today()
+    [day] ->
+      case int.parse(day) {
+        Ok(n) if n >= 1 && n <= 25 -> Ok(pad(n))
+        _ -> Error("Not a day between 1 and 25: " <> day)
+      }
+    _ -> Error("Usage: gleam run [-- [<day>] [example]]")
+  }
+}
+
+/// Today's puzzle number. Puzzles unlock at midnight EST (UTC-5).
+fn today() -> Result(String, String) {
+  let #(date, _) =
+    timestamp.system_time() |> timestamp.to_calendar(duration.hours(-5))
+  case date {
+    calendar.Date(year: 2026, month: calendar.December, day:) -> Ok(pad(day))
+    _ -> Error("It is not December 2026 in US Eastern time; pass a day number.")
+  }
+}
+
+fn pad(day: Int) -> String {
+  string.pad_start(int.to_string(day), 2, "0")
+}
+
+/// Solves day `day` ("07") against dayXX/input.txt and prints both parts.
+pub fn run(day: String) -> Nil {
+  run_file(day, "input.txt")
+}
+
+/// Solves day `day` against dayXX/`file` and prints both parts.
+pub fn run_file(day: String, file: String) -> Nil {
+  let path = "day" <> day <> "/" <> file
+  io.println("Day " <> day)
+  case simplifile.read(path) {
+    Error(_) -> io.println("missing input: " <> path)
+    Ok(input) ->
+      case day {
+        "01" -> report(day01.part1(input), day01.part2(input))
+        // Add new days here.
+        _ -> io.println("day " <> day <> " not solved yet")
+      }
+  }
+}
+
+fn report(part1: Int, part2: Int) -> Nil {
+  io.println("Part 1: " <> int.to_string(part1))
+  io.println("Part 2: " <> int.to_string(part2))
+}
