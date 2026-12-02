@@ -1,7 +1,7 @@
 //// Test entry point, used from the repo root:
-////   gleam test          today's examples (test/dayXX_test.gleam), then today's solution
-////   gleam test -- 7     the same for day 7
-////   gleam test -- all   every test, no solutions
+////   gleam test          today's tests (test/dayXX_test.gleam)
+////   gleam test -- 7     day 7's tests
+////   gleam test -- all   every day's tests
 
 import aoc
 import argv
@@ -18,12 +18,12 @@ pub fn main() -> Nil {
           io.println(message)
           halt(1)
         }
-        Ok(day) -> test_and_run(day)
+        Ok(day) -> test_day(day)
       }
   }
 }
 
-fn test_and_run(day: String) -> Nil {
+fn test_day(day: String) -> Nil {
   let module = "day" <> day <> "_test"
   let passed = case simplifile.is_file("test/" <> module <> ".gleam") {
     Ok(True) -> run_tests(module)
@@ -32,8 +32,6 @@ fn test_and_run(day: String) -> Nil {
       True
     }
   }
-  io.println("")
-  aoc.run(day)
   case passed {
     True -> halt(0)
     False -> halt(1)

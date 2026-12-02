@@ -19,14 +19,14 @@ fetch_input.py         sets up a new day
 Needs Gleam and Erlang/OTP. From the repo root:
 
 ```sh
-gleam test         # today's tests, then today's solution (US Eastern date)
-gleam test -- 7    # day 7's tests, then day 7's solution
-gleam test -- all  # every day's tests, no solutions
+gleam test         # only today's tests (US Eastern date)
+gleam test -- 7    # only day 7's tests
+gleam test -- all  # every day's tests
 gleam run          # only today's solution
 gleam run -- 7     # only day 7's solution
 ```
 
-`gleam test` exits with 1 if the day's tests fail, but still prints the answers.
+`gleam test` exits with 1 if the day's tests fail.
 
 ## Starting a new day
 

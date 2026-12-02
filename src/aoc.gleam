@@ -3,7 +3,7 @@
 //// Each reads its input from dayXX/input.txt and prints both parts.
 //// Add `example` (`gleam run -- example`, `gleam run -- 7 example`) to use
 //// dayXX/input_example.txt instead.
-//// `gleam test` also checks the day's examples first (see test/aoc_test.gleam).
+//// `gleam test` runs the day's tests instead (see test/aoc_test.gleam).
 
 import argv
 import day01
