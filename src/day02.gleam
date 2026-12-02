@@ -1,6 +1,9 @@
 //// Day 2.
 
+import gleam/dict.{type Dict}
+import gleam/int
 import gleam/list
+import gleam/option
 import gleam/string
 
 pub fn part1(input: String) -> Int {
@@ -25,8 +28,32 @@ fn travel(state: Int, to: Int) -> Int {
 }
 
 pub fn part2(input: String) -> Int {
-  let _colors = parse(input)
-  0
+  let counts =
+    parse(input)
+    |> list.fold(dict.new(), fn(counts, color) {
+      dict.upsert(counts, color, fn(n) { option.unwrap(n, 0) + 1 })
+    })
+  longest_path(counts, 0, 0)
+}
+
+/// Each step takes the colour still left in `counts` with the longest travel
+/// from `state`, uses up one of it and carries on until every count is zero.
+fn longest_path(counts: Dict(Int, Int), state: Int, sum: Int) -> Int {
+  let farthest =
+    list.max(dict.keys(counts), fn(a, b) {
+      int.compare(travel(state, a), travel(state, b))
+    })
+  case farthest {
+    Error(Nil) -> sum
+    Ok(best) -> {
+      let counts = case dict.get(counts, best) {
+        Ok(1) -> dict.delete(counts, best)
+        Ok(n) -> dict.insert(counts, best, n - 1)
+        Error(Nil) -> counts
+      }
+      longest_path(counts, best, sum + travel(state, best))
+    }
+  }
 }
 
 /// Turns the input into a list of colour numbers.
