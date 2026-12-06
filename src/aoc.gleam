@@ -4,6 +4,8 @@
 //// Add `example` (`gleam run -- example`, `gleam run -- 7 example`) to use
 //// dayXX/input_example.txt instead.
 //// `gleam test` runs the day's tests instead (see test/aoc_test.gleam).
+//// Set `$env:dayToRun = 3` to make "today" mean day 3 (for `gleam run`,
+//// `gleam test` and fetch_input.py); `Remove-Item Env:dayToRun` undoes it.
 
 import argv
 import day01
@@ -11,6 +13,7 @@ import day02
 import gleam/int
 import gleam/io
 import gleam/list
+import gleam/result
 import gleam/string
 import gleam/time/calendar
 import gleam/time/duration
@@ -28,18 +31,36 @@ pub fn main() -> Nil {
   }
 }
 
-/// The day to work on as two digits ("07"): the one given, or else today's.
+/// The day to work on as two digits ("07"): the one given, else the one in
+/// the `dayToRun` environment variable, else today's.
 pub fn pick_day(arguments: List(String)) -> Result(String, String) {
   case arguments {
-    [] -> today()
-    [day] ->
-      case int.parse(day) {
-        Ok(n) if n >= 1 && n <= 25 -> Ok(pad(n))
-        _ -> Error("Not a day between 1 and 25: " <> day)
-      }
+    [] -> default_day(get_env("dayToRun"))
+    [day] -> parse_day(day)
     _ -> Error("Usage: gleam run [-- [<day>] [example]]")
   }
 }
+
+/// The day to use when none is given: `override` (the value of `dayToRun`)
+/// if it is set and not blank, else today's.
+pub fn default_day(override: Result(String, Nil)) -> Result(String, String) {
+  case override |> result.map(string.trim) {
+    Ok("") | Error(_) -> today()
+    Ok(day) ->
+      parse_day(day)
+      |> result.map_error(fn(message) { "dayToRun: " <> message })
+  }
+}
+
+fn parse_day(day: String) -> Result(String, String) {
+  case int.parse(day) {
+    Ok(n) if n >= 1 && n <= 25 -> Ok(pad(n))
+    _ -> Error("Not a day between 1 and 25: " <> day)
+  }
+}
+
+@external(erlang, "aoc_ffi", "get_env")
+fn get_env(name: String) -> Result(String, Nil)
 
 /// Today's puzzle number. Puzzles unlock at midnight EST (UTC-5).
 fn today() -> Result(String, String) {

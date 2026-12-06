@@ -90,6 +90,12 @@ def today_in_eastern() -> datetime:
 
 
 def default_day() -> int:
+    # dayToRun (e.g. $env:dayToRun = 3) stands in for today, like in src/aoc.gleam.
+    override = os.environ.get("dayToRun", "").strip()
+    if override:
+        if not override.isdigit() or not 1 <= int(override) <= 25:
+            sys.exit(f"dayToRun: Not a day between 1 and 25: {override}")
+        return int(override)
     now = today_in_eastern()
     if now.year != YEAR or now.month != 12:
         sys.exit(f"It is not December {YEAR} in US Eastern time; pass a day number.")

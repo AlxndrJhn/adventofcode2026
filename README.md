@@ -28,6 +28,16 @@ gleam run -- 7     # only day 7's solution
 
 `gleam test` exits with 1 if the day's tests fail.
 
+To work on another day as if it were today (for `gleam run`, `gleam test`,
+`python fetch_input.py` and the F4–F7 keys), set `dayToRun` in the terminal:
+
+```powershell
+$env:dayToRun = 3          # "today" is now day 3
+Remove-Item Env:dayToRun   # back to the real date
+```
+
+A day passed on the command line still wins over `dayToRun`.
+
 ## Starting a new day
 
 ```sh
