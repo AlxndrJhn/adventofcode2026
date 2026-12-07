@@ -13,6 +13,7 @@ import day02
 import day03
 import day04
 import day05
+import day06
 import gleam/int
 import gleam/io
 import gleam/list
@@ -100,6 +101,8 @@ pub fn run_file(day: String, file: String) -> Nil {
         "03" -> report(day03.part1(input), day03.part2(input))
         "04" -> report(day04.part1(input), day04.part2(input))
         "05" -> report(day05.part1(input), day05.part2(input))
+        "06" ->
+          report_text(int.to_string(day06.part1(input)), day06.part2(input))
         // Add new days here.
         _ -> io.println("day " <> day <> " not solved yet")
       }
@@ -107,6 +110,11 @@ pub fn run_file(day: String, file: String) -> Nil {
 }
 
 fn report(part1: Int, part2: Int) -> Nil {
-  io.println("Part 1: " <> int.to_string(part1))
-  io.println("Part 2: " <> int.to_string(part2))
+  report_text(int.to_string(part1), int.to_string(part2))
+}
+
+/// Like `report`, for days whose answers aren't plain numbers.
+fn report_text(part1: String, part2: String) -> Nil {
+  io.println("Part 1: " <> part1)
+  io.println("Part 2: " <> part2)
 }
