@@ -11,6 +11,7 @@ import argv
 import day01
 import day02
 import day03
+import day04
 import gleam/int
 import gleam/io
 import gleam/list
@@ -96,6 +97,7 @@ pub fn run_file(day: String, file: String) -> Nil {
         "01" -> report(day01.part1(input), day01.part2(input))
         "02" -> report(day02.part1(input), day02.part2(input))
         "03" -> report(day03.part1(input), day03.part2(input))
+        "04" -> report(day04.part1(input), day04.part2(input))
         // Add new days here.
         _ -> io.println("day " <> day <> " not solved yet")
       }

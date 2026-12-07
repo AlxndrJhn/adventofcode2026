@@ -46,9 +46,7 @@ pub fn part2(input: String) -> Int {
   use count, a <- int.range(1, size, count)
   use count, b <- int.range(0, size - a, count)
   case
-    has(#(i + a, j + b))
-    && has(#(i + a - b, j + b + a))
-    && has(#(i - b, j + a))
+    has(#(i + a, j + b)) && has(#(i + a - b, j + b + a)) && has(#(i - b, j + a))
   {
     True -> count + 1
     False -> count
